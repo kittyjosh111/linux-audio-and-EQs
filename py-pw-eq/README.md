@@ -24,6 +24,6 @@ An Argos script is located in ```argos/```, which provides an example implementa
 
 ## notes
 
-**Currently, this script only supports peaking, low-shelf, and high-shelf filters**. It is meant to be simple and similar in featureset to DAC dongles like the Crinear Protocol Micro / Moondrop FreeDSP Mini.
+**Currently, this script only supports peaking, low-shelf, high-shelf, low-pass, and high-pass filters**. It is meant to be simple and similar in featureset to DAC dongles like the Crinear Protocol Micro / Moondrop FreeDSP Mini.
 
 If you don't want to use /tmp/ to store the config or APO, you can modify ```py-pw-eq.py``` and put in your own folder to ```main()```. You can also turn on debug mode to see what bands are written into the pipewire config. An example of this is as follows: ```main("/home/XXX/.config/py-pw-eq/", debug=True)```.

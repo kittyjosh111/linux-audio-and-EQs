@@ -13,15 +13,26 @@ def read_apo(txt_file, debug = False):
     pw_bands = []
     translation_layer = {
         "pk": "bq_peaking",
+        "ls": "bq_lowshelf",
         "lsc": "bq_lowshelf",
+        "hs": "bq_highshelf",
         "hsc": "bq_highshelf",
+        "hp": "bq_highpass",
+        "hpq": "bq_highpass",
+        "lp": "bq_lowpass",
+        "lpq": "bq_lowpass",
     }
+    def search_term(str_term, vals_list):
+        try:
+            return vals_list[vals_list.index(str_term) + 1]
+        except:
+            return None
     with open(txt_file, mode="r") as file:
         for line in file:
             line = line.strip()
-            if not line or line.startswith("#"):
+            if not line or line.startswith("#") or ":" not in line:
                 continue
-            identifier, values = line.split(":")
+            identifier, values = line.split(":", 1)
             identifier = identifier.lower()
             values = values.lower().strip().split()
             if "preamp" in identifier:
@@ -29,12 +40,26 @@ def read_apo(txt_file, debug = False):
                   f"{{ type = bq_highshelf, freq = 0, gain = {values[0]}, q = 1.0 }}"
                 )
             elif "filter" in identifier and "on" in values: #only parse on bands
-                band_type = values[values.index("on") + 1]
-                freq = values[values.index("fc") + 1]
-                gain = values[values.index("gain") + 1]
-                quality = values[values.index("q") + 1]
+                this_band = "{"
+                band_type = search_term("on", values)
+                if band_type:
+                    try:
+                        this_type = translation_layer[band_type]
+                        this_band += f" type = {this_type},"
+                    except:
+                        continue
+                freq = search_term("fc", values)
+                if freq:
+                    this_band += f" freq = {freq},"
+                gain = search_term("gain", values)
+                if gain:
+                    this_band += f" gain = {gain},"
+                quality = search_term("q", values)
+                if quality:
+                    this_band += f" q = {quality},"
+                this_band += " }"
                 pw_bands.append(
-                  f"{{ type = {translation_layer[band_type]}, freq = {freq}, gain = {gain}, q = {quality} }}"
+                  this_band
                 )
         pw_bands = "\n".join(pw_bands)
         pw_bands = f"[{pw_bands}]"

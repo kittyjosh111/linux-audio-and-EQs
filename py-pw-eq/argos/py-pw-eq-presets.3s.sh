@@ -15,7 +15,9 @@ top_bar_text="⫯⫰⫯"
 ## DO NOT MODIFY BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING ##
 ######################################################################
 
-if [ ! -f "/tmp/py-pw-eq/apo.txt" ]; then
+if ! systemctl --user is-active --quiet py-pw-eq.service; then
+    top_bar_text="==="
+elif [ ! -f "/tmp/py-pw-eq/apo.txt" ]; then
     top_bar_text="⫰⫰⫰"
 fi
 
