@@ -59,7 +59,7 @@ def load_eq(pw_bands, apo_conf_path):
             name = libpipewire-module-filter-chain
             args = {{
                 node.description = "Python PipeWire EQ Node"
-                media.name = "PyPwEq Node"
+                media.name = "py-pw-eq node"
                 filter.graph = {{
                     nodes = [
                         {{
@@ -76,19 +76,19 @@ def load_eq(pw_bands, apo_conf_path):
                 audio.channels = 2
                 audio.position = [ FL FR ]
                 capture.props = {{
-                    node.name = "pypweq_input.eq"
+                    node.name = "py-pw-eq_input.eq"
                     media.class = Audio/Sink
                     filter.smart = true
                 }}
                 playback.props = {{
-                    node.name = "pypweq_output.eq"
+                    node.name = "py-pw-eq_output.eq"
                     node.passive = true
                 }}
             }}
         }}
     ]
     """
-    conf_path = os.path.join(apo_conf_path, "pypweq.conf")
+    conf_path = os.path.join(apo_conf_path, "py-pw-eq.conf")
     with open(conf_path, "w") as pypweq_conf:
         pypweq_conf.write(eq_config_template)
     return subprocess.Popen(["pipewire", "-c", conf_path])
@@ -113,13 +113,13 @@ def stop_eq(pw_subprocess):
         pw_subprocess.terminate()
         pw_subprocess.wait()
 
-def main(apo_conf_path = "/tmp/PyPwEq/", debug = False):
+def main(apo_conf_path = "/tmp/py-pw-eq/", debug = False):
     """Bring it all together."""
 
     saved_modified = time.time()
     pw_subprocess = None
     try:
-        os.remove(os.path.join(apo_conf_path, "pypweq.conf"))
+        os.remove(os.path.join(apo_conf_path, "py-pw-eq.conf"))
     except:
         pass
     try:
@@ -144,5 +144,5 @@ def main(apo_conf_path = "/tmp/PyPwEq/", debug = False):
         stop_eq(pw_subprocess)
 
 if __name__ == "__main__":
-    # usage: move APOs to /tmp/PyPwEq/apo.txt. To disable, remove that file.
-    main()
+    # usage: move APOs to /tmp/py-pw-eq/apo.txt. To disable, remove that file.
+    main() #you can pass in a different place to store the apo.txt and .conf files

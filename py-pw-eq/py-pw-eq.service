@@ -2,8 +2,8 @@
 Description=launcher for pypweq.py service             
 [Service]
 Type=simple  
-ExecStart=/home/---/.local/bin/pypweq.py
+ExecStart=%h/.local/bin/py-pw-eq.py
 Restart=on-failure
-RestartSec=2
+RestartSec=5
 [Install]
 WantedBy=default.target

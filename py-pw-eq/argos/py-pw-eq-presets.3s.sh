@@ -1,7 +1,7 @@
 #!/bin/bash
-# Bash script that loads presets from a given folder to pypweq.py.
+# Bash script that loads presets from a given folder to py-pw-eq.py.
 
-eq_dir="$HOME/.config/argos/PyPwEq"
+eq_dir="$HOME/.config/argos/py-pw-eq"
 mkdir -p $eq_dir
 
 # The font sizes for the display in Argos' menu.
@@ -15,12 +15,16 @@ top_bar_text="⫯⫰⫯"
 ## DO NOT MODIFY BELOW THIS LINE UNLESS YOU KNOW WHAT YOU ARE DOING ##
 ######################################################################
 
+if [ ! -f "/tmp/py-pw-eq/apo.txt" ]; then
+    top_bar_text="⫰⫰⫰"
+fi
+
 echo $top_bar_text
 echo "---"
 echo "APO EQ Presets:|iconName=system-run size=$header_font"
 for filepath in "$eq_dir"/*; do
     filename=$(basename "$filepath")
-    echo "- $filename | size=$argos_font bash='cp \"$filepath\" /tmp/PyPwEq/apo.txt' terminal=false"
+    echo "- $filename | size=$argos_font bash='cp \"$filepath\" /tmp/py-pw-eq/apo.txt' terminal=false"
 done
 echo "---"
-echo "- Disable EQ | size=$argos_font bash='rm /tmp/PyPwEq/apo.txt' terminal=false"
+echo "- Disable EQ | size=$argos_font bash='rm /tmp/py-pw-eq/apo.txt' terminal=false"
