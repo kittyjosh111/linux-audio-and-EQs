@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S python3 -u
 # Python3 script that reads APO files from apo.txt, then creates a virtual node with EQ adjustments.
 # The node then outputs audio to the default PipeWire sink.
 # Meant to be installed to ~/.local/bin.
