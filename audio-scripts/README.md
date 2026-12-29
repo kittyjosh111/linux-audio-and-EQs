@@ -1,0 +1,1 @@
+audio-monitor is a script that monitors the bit and rate of pipewire, which can read ALSA files for more accurate numbers, and defaults back to PipeWire for bluetooth or other cases.
