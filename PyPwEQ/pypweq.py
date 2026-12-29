@@ -1,8 +1,13 @@
+#!/usr/bin/env python3
+# Python3 script that reads APO files from apo.txt, then creates a virtual node with EQ adjustments.
+# The node then outputs audio to the default PipeWire sink.
+# Meant to be installed to ~/.local/bin.
+
 import subprocess
 import time
 import os
 
-def read_apo(txt_file):
+def read_apo(txt_file, debug = False):
     """Function that reads APO files and parses lines. Returns PW_BANDS."""
 
     pw_bands = []
@@ -33,6 +38,8 @@ def read_apo(txt_file):
                 )
         pw_bands = "\n".join(pw_bands)
         pw_bands = f"[{pw_bands}]"
+        if debug:
+            print(pw_bands)
         return pw_bands
 
 def load_eq(pw_bands, apo_conf_path):
@@ -102,11 +109,11 @@ def check_master(apo_conf_path):
 
 def stop_eq(pw_subprocess):
     if pw_subprocess:
-        print(f"Killing old node with ID {pw_subprocess.pid}...")
+        print(f"  - Killing old node with ID {pw_subprocess.pid}...")
         pw_subprocess.terminate()
         pw_subprocess.wait()
 
-def main(apo_conf_path = "/tmp/PyPwEq/"):
+def main(apo_conf_path = "/tmp/PyPwEq/", debug = False):
     """Bring it all together."""
 
     saved_modified = time.time()
@@ -122,14 +129,14 @@ def main(apo_conf_path = "/tmp/PyPwEq/"):
             if eq_on and last_modified != saved_modified:
                 stop_eq(pw_subprocess)
                 saved_modified = last_modified
-                pw_bands = read_apo(os.path.join(apo_conf_path, "apo.txt"))
+                pw_bands = read_apo(os.path.join(apo_conf_path, "apo.txt"), debug)
                 pw_subprocess = load_eq(pw_bands, apo_conf_path)
-                print(f"New EQ applied with ID {pw_subprocess.pid}...")
+                print(f"  - New EQ applied with ID {pw_subprocess.pid}...")
             elif not eq_on and pw_subprocess:
                 stop_eq(pw_subprocess)
                 pw_subprocess = None
                 saved_modified = 0.0
-                print(f"Stopping EQ...")
+                print(f"  - Stopping EQ...")
             time.sleep(2)
     except KeyboardInterrupt:
         pass
