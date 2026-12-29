@@ -22,4 +22,5 @@ for filepath in "$eq_dir"/*; do
     filename=$(basename "$filepath")
     echo "- $filename | size=$argos_font bash='cp \"$filepath\" /tmp/PyPwEq/apo.txt' terminal=false"
 done
-
+echo "---"
+echo "- Disable EQ | size=$argos_font bash='rm /tmp/PyPwEq/apo.txt' terminal=false"
