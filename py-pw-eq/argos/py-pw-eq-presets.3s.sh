@@ -23,10 +23,13 @@ fi
 
 echo $top_bar_text
 echo "---"
-echo "APO EQ Presets:|iconName=system-run size=$header_font"
+echo "APO EQ Presets:|iconName=view-more-horizontal-symbolic size=$header_font"
 for filepath in "$eq_dir"/*; do
     filename=$(basename "$filepath")
     echo "- $filename | size=$argos_font bash='cp \"$filepath\" /tmp/py-pw-eq/apo.txt' terminal=false"
 done
 echo "---"
-echo "- Disable EQ | size=$argos_font bash='rm /tmp/py-pw-eq/apo.txt' terminal=false"
+echo "Disable EQ |iconName=audio-volume-muted-symbolic size=$header_font bash='rm /tmp/py-pw-eq/apo.txt' terminal=false"
+echo "---"
+echo "Restart py-pw-eq.service |iconName=view-refresh-symbolic size=$header_font bash='systemctl --user restart py-pw-eq.service' terminal=false"
+echo "Stop py-pw-eq.service |iconName=process-stop-symbolic size=$header_font bash='systemctl --user stop py-pw-eq.service' terminal=false"
