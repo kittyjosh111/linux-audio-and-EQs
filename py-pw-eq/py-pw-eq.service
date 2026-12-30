@@ -1,5 +1,5 @@
 [Unit]
-Description=launcher for pypweq.py service             
+Description=launcher for py-pw-eq.py service             
 [Service]
 Type=simple  
 ExecStart=%h/.local/bin/py-pw-eq.py

@@ -1,0 +1,9 @@
+[Unit]
+Description=launcher for pw-dac-rate.py service             
+[Service]
+Type=simple  
+ExecStart=%h/.local/bin/pw-dac-rate.py
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

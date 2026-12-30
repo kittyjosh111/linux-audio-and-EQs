@@ -23,7 +23,7 @@ fi
 
 echo $top_bar_text
 echo "---"
-echo "APO EQ Presets:|iconName=view-more-horizontal-symbolic size=$header_font"
+echo "APO EQ Presets|iconName=view-more-horizontal-symbolic size=$header_font"
 for filepath in "$eq_dir"/*; do
     filename=$(basename "$filepath")
     echo "- $filename | size=$argos_font bash='cp \"$filepath\" /tmp/py-pw-eq/apo.txt' terminal=false"
